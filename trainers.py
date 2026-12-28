@@ -50,6 +50,7 @@ def setup(rank, world_size):
 
 
 # @torch.no_grad()
+@torch.no_grad()
 def sample(model,
            seqs,
            steps,
@@ -278,7 +279,7 @@ class Trainer:
 
             img_path = os.path.join(self.savedir, f'epoch_{epoch + 1:03d}.jpg')
             plt.figure(figsize=(9, 6), dpi=150)
-            cmap = plt.cm.get_cmap("jet")
+            cmap = plt.get_cmap("jet")
             preds_np = preds.detach().cpu().numpy()
             inputs_np = seqs.detach().cpu().numpy()
             for idx in range(n_plots):

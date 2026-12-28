@@ -5,8 +5,8 @@ import os
 class Config:
     def __init__(self, dataset_name):
         self.retrain = False
-        self.DisLoss = True
-        self.AssLoss = True
+        self.DisLoss = os.environ.get("MART_DISLOSS", "1") == "1"
+        self.AssLoss = os.environ.get("MART_ASSLOSS", "1") == "1"
         self.precise = False
         # decide whether the q,k,v has bias
         self.bias = False

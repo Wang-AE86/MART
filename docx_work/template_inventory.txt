@@ -1,0 +1,169 @@
+REFERENCE: C:\Users\wang9\Downloads\C110181137_EddyNet：用於像素級分類海洋渦流期末報告.docx
+SHA256: 7b36c6cf90e2a4f56e60b34e54660312b5b3eda6adc0f017db7f5c9628d7aa14
+APP_PAGES: 13
+SECTIONS: 2 PARAGRAPHS: 191 TABLES: 0 INLINE_SHAPES: 9
+
+SECTION 0: page=8.27x11.69 in, margins L/R/T/B=1.25/1.25/1.00/1.00, header/footer=0.59/0.69
+SECTION 1: page=8.27x11.69 in, margins L/R/T/B=1.25/1.25/1.00/1.00, header/footer=0.59/0.69
+
+PARAGRAPHS
+007	Normal	期末報告
+008	Normal	EddyNet：用於像素級分類海洋渦流
+009	Normal	的深度神經網路
+010	Normal	EddyNet: A Deep Neural Network For Pixel-Wise Classification of Oceanic Eddies
+011	Normal	國立高雄科技大學
+012	Normal	海事資訊科技系
+014	Normal	組長：黃凱祺
+015	Normal	指導老師：張珀銀 老師
+016	Normal	(一)摘要
+017	Normal	「EddyNet」，這是一種深度神經網絡，用於從哥白尼海洋與環境監測服務（CMEMS）提供的海面高度（SSH）圖像中自動檢測和分類海洋渦流。EddyNet的設計靈感來自廣泛使用的圖像分割架構，特別是U-Net這類U形架構。研究使用「縮放指數線性單元」（SELU）代替傳統的ReLU加批量歸一化（R+BN）組合，這樣不僅可以加快訓練過程，還能達到相似的效果。致力於解決遙感影像分割的挑戰。EddyNet是首個針對渦流進行像素級分類的深度學習架構，專門處理這類數據的特定挑戰。
+018	Normal	(二) 研究問題及相關工作
+019	Normal	中尺度海洋渦旋是指旋轉的水團，廣泛存在於海洋中，並攜帶關於大規模海洋環流的重要信息 [10][11]。旋渦能夠運輸碳、熱量、浮游植物、鹽分等重要物理量，並通過運動調節天氣及混合海洋 [12]。檢測和研究渦旋還有助於改進海洋氣候模型 [13]。隨著測高任務的發展以及同時擁有兩個或更多測高儀的可能性，合併的海面高度（SSH）產品已經達到足夠的分辨率，可以檢測中尺度渦旋 [14][15]。SSH 圖可以區分兩類渦旋：
+020	List Paragraph	反氣旋渦旋：以正的海平面異常（SLA）為特徵。
+021	List Paragraph	氣旋渦旋：以負的 SLA 為特徵。
+022	Normal	近年來，許多研究專注於自動化檢測和分類渦旋 [16]。文獻中主要有兩大類方法：
+023	List Paragraph	基於物理參數的方法：例如 Okubo-Weiss 參數法 [17][18]，但此方法受到區域特定參數的限制，且對噪聲敏感 [19]。
+024	List Paragraph	基於幾何輪廓的方法：例如 Chelton 等人的方法（CSS11） [11]，假設渦旋為橢圓形，使用封閉輪廓技術進行檢測。
+026	Normal	還有一些結合物理和幾何特徵的混合方法 [22][23]。近年來，機器學習技術再次受到關注 [26][27]。
+027	Normal	此論文利用深度學習的進展解決旋渦檢測和分類問題。方法需要一個包含 SSH 圖及其相應渦旋檢測與分類結果的訓練數據集。本研究採用 py-eddy-tracker 的 SSH 檢測方法（PET14），該方法基於 CSS11，但存在一些改進，例如不允許渦旋內部有多個局部極值 [28]。
+029	Normal	圖1:南大西洋 SSH 地圖的快照PET14 演算法檢測到渦流的海洋，紅色形狀代表反氣旋渦流，而綠色形狀代表氣旋渦流
+031	Normal	研究動機:
+032	Normal	1. 傳統的物理參數方法（如Okubo-Weiss參數法）依賴於專家設定的區域特定參數，導致其在不同地區的適用性有限。
+033	Normal	2. 幾何輪廓法（如CSS11）雖然效果較好，但對渦流形狀的假設過於簡化，難以應對不同形狀和尺度的渦流。
+034	Normal	3. 隨著深度學習在圖像處理和遙感影像領域的發展，探索其在海洋渦流檢測中的應用，可以更準確地識別和分類渦流。
+035	Normal	研究問題
+036	Normal	1. 如何克服傳統物理參數方法對區域依賴性的限制，使渦流檢測模型具有更強的通用性？
+037	Normal	2. 如何提升渦流檢測模型在形狀和尺度上的適應能力，從而更準確地捕捉不同的渦流特徵？
+038	Normal	3. 如何利用深度學習技術實現渦流的自動化檢測和分類，以提高模型的檢測效率和精確度？
+039	Normal	研究目的
+040	Normal	1. 開發一種基於深度學習的渦流檢測模型，以減少對區域特定參數的依賴，提高模型的通用性。
+041	Normal	2. 提出一種能夠適應多樣渦流形狀和尺度的模型架構，使渦流檢測更加準確和全面。
+042	Normal	3. 利用卷積神經網絡（CNN）實現渦流的自動化像素級檢測和分類，提升檢測精度和運算效率。
+044	Normal	(三)文獻探討與回顧
+045	Normal	海面高度:
+046	Normal	海面高度（SSH，Sea Surface Height）指的是海洋表面相對於平均海平面的高度。這個高度變化反映了海洋中的動力過程，例如海流、潮汐、風場等因素。海面高度不僅受到水體密度和溫度的影響，還能顯示海洋中氣候變化、海洋環流以及極端天氣事件（如颱風）的影響。SSH通常是使用衛星觀測技術測量的，例如使用海洋高度計（altimeter）。這些數據對於研究海洋科學、氣候變遷、海洋生態以及災害預測等領域非常重要。
+048	Normal	PET14:
+049	Normal	PET14 是一種基於 SSH（海面高度）數據的渦旋檢測算法，全名為 "py-eddy-tracker"。它是一種用於從衛星測高數據中檢測並跟踪海洋渦旋的工具。該算法由 Mason 等人開發，並且與 Chelton 等人提出的 CSS11 方法密切相關。其主要特點是對渦旋進行分類，並提供每個檢測到的渦旋的中心坐標、速度以及有效輪廓。
+050	Normal	PET14 的特點之一是，它不允許在單個渦旋內部存在多個局部極值，這使得它與其他傳統方法有所不同。算法的結果可以轉換為像素級的分類地圖，這樣便於進一步的深度學習模型訓練和渦旋分析。
+052	Normal	ReLu:
+053	Normal	ReLU（Rectified Linear Unit，修正線性單元）是一種在深度學習和神經網絡中常用的激活函數。它的數學形式是：ReLU(x)=max(0,x)
+055	Normal	SELU:
+056	Normal	SELU（Scaled Exponential Linear Unit）是一種改進版的激活函數，常用於深度神經網絡中，特別是在自我正規化（Self-Normalizing）網絡中。SELU在ReLU的基礎上進行了調整，並且它的設計目的是自動保持神經網絡中的數據分佈穩定，避免激活值過大或過小，進而有助於加速訓練過程。
+058	Normal	Okubo-Weiss:
+059	Normal	Okubo-Weiss參數（Okubo-Weiss Parameter）是一種用來描述海洋或大氣中的流場結構的指標，特別是在區分旋轉性流和擴散性流時非常有用。它由日本學者Okubo（1970）和Weiss（1991）提出，旨在理解流體中旋渦和擴散結構的行為。
+061	Normal	幾何輪廓法(如CSS11):
+062	Normal	幾何輪廓法（如CSS11）是一種用來分析表面紋理和不規則性的技術，用來評估表面的粗糙度和缺陷。此方法通過對表面進行掃描，獲得數據後生成一個二維的圖形或輪廓，展示表面的實際輪廓，其中包含如峰值和谷值等特徵，這些特徵對於評估表面質量、功能性和符合設計規範至關重要。
+063	Normal	(四)研究方法與步驟
+064	Normal	EddyNet 基於 U-net 架構，經改進後適合用於海洋渦流的分類。EddyNet 採用 SELU 激活函數與特定的初始化和歸一化策略，以減少過擬合。模型的損失函數基於 Dice 系數的軟版本，旨在優化多類分割準確性。分為四個步驟:1.資料準備2.EddyNet 架構設計3.模型訓練4.模型測試與評估。
+066	List Paragraph	資料準備
+067	List Paragraph	如前所述，我們將PET14的輸出結果作為訓練數據集，並使用1998年至2012年（共15年）的每日檢測和分類的渦旋數據。相應的SSH圖（AVISO-SSH）由哥白尼海洋環境監測服務（CMEMS）提供，這些SSH圖的解析度為0.25°。
+069	List Paragraph	由於內存限制，我們的深度神經網絡架構的輸入圖像大小為128×128像素。前14年（1998-2011）用作訓練數據集，最後一年（2012年）用來測試我們的架構。我們選擇了南大西洋地區（如圖1所示），並切除上部無渦旋檢測的區域。接著，我們從每個SSH圖中隨機提取一個128×128的區塊，這樣我們得到了5100個訓練樣本。這類數據的一個顯著特點是其動態變化緩慢，單個渦旋可以持續數天，甚至超過一年。
+071	List Paragraph	由於128×128的區塊中可能包含多個氣旋和反氣旋渦旋，我們認為數據增強（例如將區塊旋轉後添加到訓練集）並不必要；實驗結果（未顯示）甚至顯示這樣做會導致性能下降。
+073	List Paragraph	下一步是從AVISO-SSH圖中提取128×128的區塊。對於陸地像素或無數據區域，我們將標準填充值替換為零；這樣可以避免異常值，並且不會影響檢測，因為渦旋位於非零SSH區域。最後，也是最重要的一步，是創建訓練區塊的分割掩碼。這是通過使用速度輪廓坐標在AVISO-SSH 0.25°網格上映射到最近的格點來創建多邊形形狀。然後將每個多邊形內部的像素標註為代表該渦旋的類別：{'0'：非渦旋/陸地/無數據，'1'：反氣旋渦旋，'2'：氣旋渦旋}。圖2展示了訓練數據集中{SSH圖，分割圖}的範例。
+074	List Paragraph	訓練數據集的準備
+075	List Paragraph	使用了1998至2012年間的SSH數據，並基於PET14算法進行渦旋檢測和分類。
+076	List Paragraph	訓練數據集來自於CMEMS提供的AVISO-SSH圖，解析度為0.25°。
+077	List Paragraph	128×128像素的圖像作為神經網絡的輸入，且僅使用1998至2011年數據進行訓練，2012年數據用於測試。
+078	List Paragraph	數據處理
+079	List Paragraph	從SSH圖中隨機選取128×128的區塊作為訓練樣本，共得到5100個樣本。
+080	List Paragraph	對於無數據或陸地區域，填充值被設置為零，避免異常影響檢測。
+081	List Paragraph	創建分割掩碼，將渦旋區域標註為不同類別：反氣旋渦旋（'1'）、氣旋渦旋（'2'）和非渦旋/陸地（'0'）。
+082	List Paragraph	分割掩碼的生成
+083	List Paragraph	速度輪廓坐標映射到AVISO-SSH網格，將相應區域標註為渦旋類別。
+085	Normal	圖2: SSH 分段訓練範例，反氣旋（綠色）、氣旋（褐色）、非渦流（藍色）
+087	List Paragraph	EddyNet 架構設計
+088	List Paragraph	A. EddyNet架構:
+089	List Paragraph	EddyNet架構基於U-net架構[4]，其結構包含編碼（下采樣）路徑和解碼（上采樣）路徑。編碼路徑有3個階段，每個階段包含兩個3×3卷積層，後面跟隨一個激活函數，選擇為Scaled Exponential Linear Unit (SELU)激活函數[5]（稱為EddyNet S）或傳統的ReLU激活函數+批量正規化（稱為EddyNet）。接著是2×2的最大池化層，將輸入解析度減半。解碼路徑使用轉置卷積（也稱為反卷積）來恢復原始解析度。像U-net一樣，EddyNet利用從收縮路徑到擴展路徑的跳躍連接，以保留來自早期階段的資訊。
+091	List Paragraph	初步的實驗結果顯示，使用原始的U-Net架構，由於訓練樣本數量相對較少，導致了嚴重的過擬合。經過多次嘗試和超參數調整後，我們最終確定使用了3階段、每階段有32個過濾器的架構，如圖3所示。EddyNet的優勢是相對於廣泛使用的架構，其參數較少，從而降低了內存消耗。儘管如此，我們的神經網絡仍然會過擬合數據，這顯示它能夠捕捉渦旋檢測和分類的非線性反問題。因此，我們在每個最大池化層和每個轉置卷積層之前添加了dropout層。選擇這些位置是因為它們是與跳躍連接相關的位置，這些位置的過濾器數量較多（64個）。dropout層有助於正則化網絡並改善驗證損失性能。
+093	Normal	關於EddyNet S，我們提到三個重要考量：
+094	List Paragraph	i) 權重初始化與EddyNet不同，這一點在實驗部分會進一步詳細說明。
+095	List Paragraph	ii) SELU激活函數的理論基於自正規化特性，旨在使網絡層中的輸入保持接近零均值和單位方差。傳統的dropout會隨機將單元設置為零，這可能會損害這一特性；因此，[5]提出了一種新的dropout技術叫做AlphaDropout，通過將激活隨機設置為負飽和值來解決這個問題。
+096	List Paragraph	iii) SELU理論最初是為前饋神經網絡設計的，將其應用於CNN時需要謹慎設置。在初步實驗中，使用SELU激活函數的U-net架構結果顯示損失變得非常嘈雜，甚至有時會爆炸。我們認為這可能是由於跳躍連接違反了SELU所需的自正規化特性，因此決定在每個最大池化、轉置卷積和連接層後保持批量正規化。
+098	List Paragraph	B. 損失度量
+099	List Paragraph	雖然深度學習中的多類別分類問題通常使用分類交叉熵作為損失函數，但分割問題更偏好使用基於重疊的度量。Dice係數是一個流行且廣泛使用的損失函數，尤其在分割問題中。考慮預測區域P和真實區域G，並且用|P|和|G|表示每個區域中的元素總和，Dice係數是交集與區域總和的兩倍比率：
+101	Normal	完美的分割結果對應Dice係數為1，而Dice係數為0則表示完全錯誤的分割。從F1度量的角度來看，Dice係數是精度和召回率的調和平均數。
+103	Normal	圖 3：EddyNet 架構
+104	Normal	該實現使用了one-hot編碼向量，一個關鍵的細節是，EddyNet的損失函數使用了一個軟性且可微分的Dice係數版本，這個版本在處理softmax層的輸出時不進行二值化：
+106	Normal	由於我們處於多類別分類問題中，我們試圖通過最大化每個類別的三個one-vs-all soft dice係數的平均值來提高網絡的性能。因此，我們的神經網絡旨在最小化的損失函數簡單表達為：
+108	List Paragraph	EddyNet 基於 U-net 架構，包含3個編碼（下採樣）和3個解碼（上採樣）路徑，使用了SELU或ReLU+Batch Normalization激活函數，並在需要時加上dropout層以正則化網絡。
+109	List Paragraph	編碼路徑包含三層，每層包含兩個 3 × 3 卷積層，接著是激活函數（SELU 或 ReLU）和一個 2 × 2 最大池化層來減半解析度。
+110	List Paragraph	解碼路徑使用轉置卷積（解卷積）來恢復原始解析度。
+111	List Paragraph	對於EddyNet S，使用了AlphaDropout技術來處理SELU激活函數的自正規化特性問題。為防止過擬合，在每個最大池化層和轉置卷積層前加入 Dropout 層。
+113	List Paragraph	模型訓練
+114	List Paragraph	在分割問題中，使用Dice係數作為損失度量，並採用了軟Dice係數來計算多類別的分割損失。以提升模型在像素級分割任務上的表現。
+115	List Paragraph	損失函數基於soft dice的平均值來最大化網絡的性能，避免二值化 softmax 層的輸出。
+116	List Paragraph	模型測試與評估
+117	List Paragraph	使用 2012 年的測試數據集評估模型表現，通過計算 Dice 系數來衡量模型在各類別（反氣旋渦流、氣旋渦流、非渦流/無數據）上的分類精度。
+118	List Paragraph	比較不同超參數設置（如激活函數和 Dropout 層位置）對模型性能的影響，以確定最佳配置。
+120	Normal	(五)實驗結果
+121	Normal	A. 性能評估
+122	Normal	在這項工作中，我們使用了Keras框架[32]，並以Tensorflow作為後端。EddyNet的訓練是在Nvidia K80 GPU卡上進行的，使用ADAM優化器[33]，並以16張地圖的小批量進行訓練。EddyNet的權重是通過截斷高斯分佈初始化的，均值為0，方差為{2/輸入單元數} [34]，而EddyNet S的權重則使用均值為0，方差為{1/輸入單元數}的截斷高斯分佈進行初始化。訓練數據集分為4080張圖片用於訓練，1020張用於驗證。我們還使用了早停策略，當驗證數據集的損失在連續五個epoch內沒有改善時停止學習過程。EddyNet的最終權重是基於最低驗證損失值的權重。
+124	Normal	接著，我們比較了EddyNet與EddyNet S在使用傳統的ReLU+BN與SELU激活函數之間的性能。我們還比較了基於重疊的度量（即Dice Loss，方程式3）與傳統的分類交叉熵（CCE）損失函數的效果。表I顯示了這四種組合在2012年隨機選擇的360個SSH 120×120地圖的50組樣本中的總體準確度和平均Dice係數（原始未經軟化的）比較。
+126	Normal	表1: 從測試數據集中的50組隨機選取的360個SSH圖像結果計算的指標，我們報告了平均值並將標準差放在括號中。
+128	Normal	訓練EddyNet S的時間大約是訓練EddyNet所需時間的一半。關於訓練損失函數的比較，結果顯示，使用Dice Loss進行訓練能夠提高我們關注的兩個類別（循環渦旋和反循環渦旋）的Dice係數；相比之下，Dice Loss比使用CCE損失函數的訓練結果表現出更好的整體平均Dice係數。至於激活函數的影響，我們發現使用EddyNet的指標更好，但需要更長的訓練時間。從視覺效果來看，EddyNet與EddyNet S的輸出相似，如圖4所示。
+129	Normal	模型初始化與數據處理
+130	Normal	EddyNet使用截斷高斯分佈初始化權重，方差為{2/輸入單元數}。
+131	Normal	EddyNet S則使用方差為{1/輸入單元數}的截斷高斯分佈初始化。
+132	Normal	損失函數與訓練結果比較
+133	Normal	使用Dice Loss作為損失函數比使用分類交叉熵（CCE）損失函數表現更好，特別是在循環渦旋和反循環渦旋的分類上。
+134	Normal	EddyNet S的訓練時間大約是EddyNet的一半。
+135	Normal	性能與激活函數的比較
+136	Normal	使用SELU激活函數的EddyNet在性能上表現更好，但訓練時間較長。
+137	Normal	EddyNet與EddyNet S的輸出結果在視覺上非常接近。
+139	Normal	(a)
+141	Normal	(b)
+142	Normal	圖4: 使用 Eddynet 和 EddyNet S 的渦流分割結果範例：反氣旋渦流（綠色）、氣旋渦流（棕色）、非渦流（藍色）
+144	Normal	B. 幽靈渦旋
+145	Normal	幽靈渦旋是渦旋檢測與追蹤算法中經常遇到的問題[14]。幽靈渦旋是指在檢測過程中被檢測到的渦旋，然後在連續的地圖中消失，接著再重新出現。為了標註漏檢的幽靈渦旋位置，PET14使用線性時間插值來推算已檢測到的渦旋中心，並記錄幽靈渦旋中心的位置。
+147	Normal	使用EddyNet，我們檢查幽靈渦旋中心的像素是否對應到實際的渦旋檢測結果。我們發現，EddyNet能夠將幽靈渦旋的中心正確地分配到渦旋類別上，其中對於反循環渦旋的正確率為55%，對於循環渦旋的正確率為45%。因此，EddyNet可能是檢測傳統方法漏檢的幽靈渦旋的有效方法。
+148	Normal	(六)結論
+149	Normal	本研究探討了使用深度學習圖像分割技術來解決海洋遙感問題，具體為從海面高度（SSH）地圖中檢測和分類渦旋。我們提出了EddyNet，一種深度神經網絡架構，靈感來自計算機視覺領域中廣泛採用的架構和思想。我們成功地將這些知識應用於渦旋分類問題，並處理了其中的各種挑戰。
+151	Normal	未來的工作將包括探索使用SSH的時間卷積，並根據[31]的研究推導出一個3D版本。將其他表面信息（如海面溫度）納入可能有助於提高檢測效果。另一個擴展方向是將EddyNet應用於全球範圍，並評估其在其他地區的普遍性。此外，這項工作中省略了後處理部分，如限制渦旋以驗證額外標準以及追蹤渦旋，這些也可以在未來的研究中進行開發。
+153	Normal	除了本研究的展示性貢獻外，我們還為海洋遙感社群提供了一個簡便且強大的工具，能夠減少手工建模的工作。任何使用者都可以使用自己的渦旋分割“真實標準”來訓練模型，只要他們擁有足夠的內存和計算資源，或者直接使用EddyNet提供的預訓練權重進行初始化，然後使用自己的數據集進行微調。使用者還可以考慮將EddyNet的結果與傳統基於輪廓的方法的結果進行平均。
+154	List Paragraph	研究貢獻：提出EddyNet架構，並成功地應用於海面高度（SSH）地圖上的渦旋檢測與分類問題。
+155	List Paragraph	未來工作：包括使用時間卷積、加入其他表面信息（如海面溫度），以及擴展EddyNet至全球應用。
+156	List Paragraph	工具提供：EddyNet不僅是一個展示性貢獻，還提供給海洋遙感社群一個便捷且強大的工具，可以節省大量的手工建模工作。
+157	Normal	(七)參考文獻
+158	EndNote Bibliography	[1] I. Goodfellow, Y. Bengio, and A. Courville, Deep learning. MIT Press, 2016.
+159	EndNote Bibliography	[2] L. Zhang, L. Zhang, and B. Du, “Deep learning for remote sensing data: A technical tutorial on the state of the art,” IEEE Geoscience and Remote Sensing Magazine, vol. 4, no. 2, pp. 22–40, 2016.
+160	EndNote Bibliography	[3] X. X. Zhu, D. Tuia, L. Mou, G.-S. Xia, L. Zhang, F. Xu, and F. Fraundorfer, “Deep learning in remote sensing: a review,” ArXiv eprints, Oct. 2017.
+161	EndNote Bibliography	[4] O. Ronneberger, P. Fischer, and T. Brox, “U-net: Convolutional networks for biomedical image segmentation,” in International Conference on Medical Image Computing and Computer-Assisted Intervention. Springer, 2015, pp. 234–241.
+162	EndNote Bibliography	[5] G. Klambauer, T. Unterthiner, A. Mayr, and S. Hochreiter, “Selfnormalizing neural networks,” arXiv preprint arXiv:1706.02515, 2017.
+163	EndNote Bibliography	[6] D.-A. Clevert, T. Unterthiner, and S. Hochreiter, “Fast and accurate deep network learning by exponential linear units (elus),” arXiv preprint arXiv:1511.07289, 2015.
+164	EndNote Bibliography	[7] E. Maggiori, Y. Tarabalka, G. Charpiat, and P. Alliez, “Convolutional neural networks for large-scale remote-sensing image classification,” IEEE Transactions on Geoscience and Remote Sensing, vol. 55, no. 2, pp. 645–657, Feb 2017.
+165	EndNote Bibliography	[8] N. Audebert, B. L. Saux, and S. Lefevre, “Semantic segmentation of ` earth observation data using multimodal and multi-scale deep networks,” arXiv preprint arXiv:1609.06846, 2016.
+166	EndNote Bibliography	[9] M. Volpi and D. Tuia, “Dense semantic labeling of subdecimeter resolution images with convolutional neural networks,” IEEE Transactions on Geoscience and Remote Sensing, vol. 55, no. 2, pp. 881–893, 2017.
+167	EndNote Bibliography	[10] W. R. Holland, “The role of mesoscale eddies in the general circulation of the oceannumerical experiments using a wind-driven quasigeostrophic model,” Journal of Physical Oceanography, vol. 8, no. 3, pp. 363–392, 1978.
+168	EndNote Bibliography	[11] D. B. Chelton, M. G. Schlax, and R. M. Samelson, “Global observations of nonlinear mesoscale eddies,” Progress in Oceanography, vol. 91, no. 2, pp. 167–216, 2011.
+169	EndNote Bibliography	[12] J. C. McWilliams, “The nature and consequences of oceanic eddies,” Ocean Modeling in an Eddying Regime, pp. 5–15, 2008.
+170	EndNote Bibliography	[13] J. Le Sommer, F. dOvidio, and G. Madec, “Parameterization of subgrid stirring in eddy resolving ocean models. part 1: Theory and diagnostics,” Ocean Modelling, vol. 39, no. 1, pp. 154–169, 2011.
+171	EndNote Bibliography	[14] J. H. Faghmous, I. Frenger, Y. Yao, R. Warmka, A. Lindell, and V. Kumar, “A daily global mesoscale ocean eddy dataset from satellite altimetry,” Scientific data, vol. 2, 2015.
+172	EndNote Bibliography	[15] A. Pascual, Y. Faugere, G. Larnicol, and P.-Y. Le Traon, “Improved ` description of the ocean mesoscale variability by combining four satellite altimeters,” Geophysical Research Letters, vol. 33, no. 2, 2006.
+173	EndNote Bibliography	[16] J. H. Faghmous, L. Styles, V. Mithal, S. Boriah, S. Liess, V. Kumar, F. Vikebø, and M. dos Santos Mesquita, “Eddyscan: A physically consistent ocean eddy monitoring application,” in Intelligent Data Understanding (CIDU), 2012 Conference on. IEEE, 2012, pp. 96–103.
+174	EndNote Bibliography	[17] A. Okubo, “Horizontal dispersion of floatable particles in the vicinity of velocity singularities such as convergences,” in Deep sea research and oceanographic abstracts, vol. 17, no. 3. Elsevier, 1970, pp. 445–454.
+175	EndNote Bibliography	[18] J. Weiss, “The dynamics of enstrophy transfer in two-dimensional hydrodynamics,” Physica D: Nonlinear Phenomena, vol. 48, no. 2-3, pp. 273–294, 1991.
+176	EndNote Bibliography	[19] D. B. Chelton, M. G. Schlax, R. M. Samelson, and R. A. de Szoeke, “Global observations of large oceanic eddies,” Geophysical Research Letters, vol. 34, no. 15, 2007.
+177	EndNote Bibliography	[20] A. Turiel, J. Isern-Fontanet, and E. Garc´ıa-Ladona, “Wavelet filtering to extract coherent vortices from altimetric data,” Journal of Atmospheric and Oceanic Technology, vol. 24, no. 12, pp. 2103–2119, 2007.
+178	EndNote Bibliography	[21] I. A. Sadarjoen and F. H. Post, “Geometric methods for vortex extraction,” in Data Visualization99. Springer, 1999, pp. 53–62.
+179	EndNote Bibliography	[22] J. Yi, Y. Du, Z. He, and C. Zhou, “Enhancing the accuracy of automatic eddy detection and the capability of recognizing the multi-core structures from maps of sea level anomaly,” Ocean Science, vol. 10, no. 1, pp. 39– 48, 2014.
+180	EndNote Bibliography	[23] J. Isern-Fontanet, E. Garc´ıa-Ladona, and J. Font, “Identification of marine eddies from altimetric maps,” Journal of Atmospheric and Oceanic Technology, vol. 20, no. 5, pp. 772–778, 2003.
+181	EndNote Bibliography	[24] M. Castellani, “Identification of eddies from sea surface temperature maps with neural networks,” International journal of remote sensing, vol. 27, no. 8, pp. 1601–1618, 2006.
+182	EndNote Bibliography	[25] J. Hai, Y. Xiaomei, G. Jianming, and G. Zhenyu, “Automatic eddy extraction from sst imagery using artificial neural network,” The international archives of the photogrammetry, remote sensing and spatial information science, pp. 279–282, 2008. [26] M. D. Ashkezari, C. N. Hill, C. N. Follett, G. Forget, and M. J. Follows, “Oceanic eddy detection and lifetime forecast using machine learning methods,” Geophysical Research Letters, vol. 43, no. 23, 2016.
+183	EndNote Bibliography	[27] D. Huang, Y. Du, Q. He, W. Song, and A. Liotta, “Deepeddy: A simple deep architecture for mesoscale oceanic eddy detection in sar images,” in 2017 IEEE 14th International Conference on Networking, Sensing and Control (ICNSC), May 2017, pp. 673–678.
+184	EndNote Bibliography	[28] E. Mason, A. Pascual, and J. C. McWilliams, “A new sea surface height–based code for oceanic mesoscale eddy tracking,” Journal of Atmospheric and Oceanic Technology, vol. 31, no. 5, pp. 1181–1188, 2014.
+185	EndNote Bibliography	[29] E. Mason, A. Pascual, P. Gaube, S. Ruiz, J. L. Pelegr, and A. Delepoulle, “Subregional characterization of mesoscale eddies across the brazilmalvinas confluence,” Journal of Geophysical Research: Oceans, vol. 122, no. 4, pp. 3329–3357, 2017.
+186	EndNote Bibliography	[30] M. D. Zeiler, D. Krishnan, G. W. Taylor, and R. Fergus, “Deconvolutional networks,” in Computer Vision and Pattern Recognition (CVPR), 2010 IEEE Conference on. IEEE, 2010, pp. 2528–2535.
+187	EndNote Bibliography	[31] F. Milletari, N. Navab, and S.-A. Ahmadi, “V-net: Fully convolutional neural networks for volumetric medical image segmentation,” in 3D Vision (3DV), 2016 Fourth International Conference on. IEEE, 2016, pp. 565–571.
+188	EndNote Bibliography	[32] F. Chollet et al., “Keras,” https://github.com/fchollet/keras, 2015.
+189	EndNote Bibliography	[33] D. Kingma and J. Ba, “Adam: A method for stochastic optimization,” arXiv preprint arXiv:1412.6980, 2014.
+190	EndNote Bibliography	[34] K. He, X. Zhang, S. Ren, and J. Sun, “Delving deep into rectifiers: Surpassing human-level performance on imagenet classification,” in Proceedings of the IEEE international conference on computer vision, 2015, pp. 1026–1034.
+
+TABLES
+
+STYLE SAMPLES
+Normal: font=None, size=12.0, bold=None, align=None, before=None, after=None, line=None
+Title: "no style with name 'Title'"
+Heading 1: "no style with name 'Heading 1'"
+Heading 2: "no style with name 'Heading 2'"
+Heading 3: "no style with name 'Heading 3'"
+List Paragraph: font=None, size=None, bold=None, align=None, before=None, after=None, line=None

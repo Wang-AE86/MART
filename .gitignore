@@ -1,0 +1,4 @@
+.venv/
+results/
+__pycache__/
+data/ct_new_dma/ct_new_dma_train.pkl

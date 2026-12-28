@@ -17,9 +17,10 @@ import trainers
 
 utils.set_seed(42)
 # predicted time
-hours = 4
+hours = int(os.environ.get("MART_HOURS", "15"))
 # configuration
-cf = Config('ct_dma')
+cf = Config(os.environ.get("MART_DATASET", "ct_dma"))
+cf.retrain = os.environ.get("MART_RETRAIN", "1") == "1"
 os.environ['PYTORCH_CUDA_ALLOC_CONF'] = 'max_split_size_mb:128'
 if __name__ == '__main__':
     device = cf.device
